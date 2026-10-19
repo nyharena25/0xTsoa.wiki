@@ -15,7 +15,6 @@ Where to connect with the 0xTsoa community, ask questions, share rices, and read
 - **Live Registry**: [https://0xtsoa.vercel.app](https://0xtsoa.vercel.app)
 - **GitHub Repository**: [https://github.com/nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa)
 - **GitHub Discussions**: [https://github.com/nyharena25/0xTsoa/discussions](https://github.com/nyharena25/0xTsoa/discussions)
-- **Discord Server**: [Join via Invite (`DISCORD_INVITE_URL`)](DISCORD_INVITE_URL)
 - **Submit a Project**: [New Project Form (`new-config.yml`)](https://github.com/nyharena25/0xTsoa/issues/new?template=new-config.yml)
 - **Submit a Showcase**: [Showcase Form (`submit-showcase.yml`)](https://github.com/nyharena25/0xTsoa/issues/new?template=submit-showcase.yml)
 
