@@ -8,7 +8,7 @@
 
 Quick links to official 0xTsoa resources, community channels, and licenses.
 
-**Live Platform**: [0xtsoa.vercel.app](https://0xtsoa.vercel.app) · **Catalogue**: [0xtsoa.vercel.app/catalogue](https://0xtsoa.vercel.app/catalogue/) · **GitHub Repository**: [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) · **GitHub Discussions**: [Discussions](https://github.com/nyharena25/0xTsoa/discussions) · **Discord**: [Join Server](DISCORD_INVITE_URL) · **Code License**: [MIT](https://github.com/nyharena25/0xTsoa/blob/main/LICENSE) · **Registry Data License**: [CC BY 4.0](https://github.com/nyharena25/0xTsoa/blob/main/configs/LICENSE)
+**Live Platform**: [0xtsoa.vercel.app](https://0xtsoa.vercel.app) · **Catalogue**: [0xtsoa.vercel.app/catalogue](https://0xtsoa.vercel.app/catalogue/) · **GitHub Repository**: [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) · **GitHub Discussions**: [Discussions](https://github.com/nyharena25/0xTsoa/discussions) · **Code License**: [MIT](https://github.com/nyharena25/0xTsoa/blob/main/LICENSE) · **Registry Data License**: [CC BY 4.0](https://github.com/nyharena25/0xTsoa/blob/main/configs/LICENSE)
 
 ---
 
