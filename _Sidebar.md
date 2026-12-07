@@ -12,6 +12,7 @@ Compact sidebar navigation tree for the 0xTsoa Wiki.
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Installation and Deployment](Installation-and-Deployment)
+- [ZeroTsoa CLI and TUI](ZeroTsoa-CLI-and-TUI)
 - [Supported Compositors and Window Managers](Supported-Compositors-and-Window-Managers)
 - [Voting and Approval](Voting-and-Approval)
 

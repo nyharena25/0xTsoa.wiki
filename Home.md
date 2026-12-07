@@ -28,8 +28,9 @@ Official documentation for the 0xTsoa open-source, zero-database Linux desktop c
 ### User Guides
 1. [Getting Started](Getting-Started): How to browse, search, filter, and safely install configurations from 0xTsoa.
 2. [Installation and Deployment](Installation-and-Deployment): How installation steps (`deps`, `dotfiles`, `reload`), generated `.sh` installers, and SHA-256 checksums work.
-3. [Supported Compositors and Window Managers](Supported-Compositors-and-Window-Managers): Complete breakdown of all window managers, compositors, desktop environments, categories, and tags in `configs/`.
-4. [Voting and Approval](Voting-and-Approval): How `[0xTsoa] <author>/<slug>` vote issues, positive reactions, and the Top 5 Spotlight work.
+3. [ZeroTsoa CLI and TUI](ZeroTsoa-CLI-and-TUI): Full guide to the `zerotsoa` Rust CLI, guided beginner TUI, compact search bar, Compatibility Bot, offline support, and complete command reference.
+4. [Supported Compositors and Window Managers](Supported-Compositors-and-Window-Managers): Complete breakdown of all window managers, compositors, desktop environments, categories, and tags in `configs/`.
+5. [Voting and Approval](Voting-and-Approval): How `[0xTsoa] <author>/<slug>` vote issues, positive reactions, and the Top 5 Spotlight work.
 
 ### Contributor Guides
 5. [Submitting a Configuration](Submitting-a-Configuration): Step-by-step walkthrough of the `new-config.yml` issue form and direct pull request workflow.
