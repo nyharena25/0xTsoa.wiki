@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -32,6 +32,12 @@ Vote counts (`src/generated/votes.json`) are fetched at build time by `scripts/f
 
 ### Where are my "Favorites" stored when I click the star icon on a configuration card?
 Favorites are stored entirely in your browser's `localStorage` under the key `0xtsoa_favorites`. No account or server login is required, and no personal data leaves your device.
+
+### Is there a CLI or terminal UI so I don't have to copy commands manually?
+Yes. Install the pure-Rust `zerotsoa` binary (`curl -fsSL https://0xtsoa.dev/install.sh | sh`) to launch the guided terminal interface (`zerotsoa`), search inline (`zerotsoa search`), install directly (`zerotsoa add <author>/<slug> -y`), check OS compatibility (`zerotsoa compat`), or undo installs (`zerotsoa rollback` / `zerotsoa uninstall`). See [ZeroTsoa CLI and TUI](ZeroTsoa-CLI-and-TUI).
+
+### What happens if I lose internet connection while using `zerotsoa`?
+Local state commands (`installed`, `status`, `diff`, `history`, `rollback`, `remove`, `uninstall`, `validate`, `bundle export`) work 100% offline. Discovery commands (`ui`, `search`, `filter`, `compat`) show a clear offline banner and fall back automatically to cached or local registry data.
 
 ### Which licenses apply to 0xTsoa?
 - **Platform Source Code**: [MIT License](https://github.com/nyharena25/0xTsoa/blob/main/LICENSE).

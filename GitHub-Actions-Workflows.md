@@ -1,27 +1,35 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
 
 # GitHub Actions Workflows
 
-Complete operational reference for all five GitHub Actions workflows in `.github/workflows/`.
+Complete operational reference for all active GitHub Actions workflows in `.github/workflows/`.
 
 ---
 
 ## Summary Table
 
-| Workflow File | Name | Triggers | Permissions | Secrets Used |
-| :--- | :--- | :--- | :--- | :--- |
-| `validate.yml` | Validate Configurations & Code | `pull_request` and `push` to `main` (filtered by paths) | Default (`contents: read`) | `secrets.GITHUB_TOKEN` |
-| `issue-to-pr.yml` | Convert Issue Form to Pull Request | `issues` (`opened`, `edited`) with label `new-config` | `contents: write`, `pull-requests: write`, `issues: write` | `secrets.GITHUB_TOKEN` |
-| `ingest.yml` | Ingest Visual Assets & Documentation | `push` / `pull_request` on `main` (`configs/**`, `scripts/ingest-configs.ts`, `ingest.yml`), `workflow_dispatch` | `contents: read` | `secrets.GITHUB_TOKEN` |
-| `sync-upstream.yml` | Sync Upstream Repositories | `schedule` (`23 2 * * *` UTC), `workflow_dispatch` | `contents: write` | `secrets.GITHUB_TOKEN` |
-| `deploy.yml` | Deploy Static Site to GitHub Pages | `push` to `main`, `schedule` (`17 3 * * *` UTC), `workflow_dispatch` | `contents: read`, `pages: write`, `id-token: write`, `issues: write` | `secrets.GITHUB_TOKEN` |
+| Workflow File | Name | Triggers | Purpose |
+| :--- | :--- | :--- | :--- |
+| `validate.yml` | Validate Configurations & Code | `pull_request` and `push` to `main` / `dev` | Runs `typecheck`, `validate --scripts`, changed-config `--network`, `build`, Vitest, ShellCheck, AND `validate-cli` (`cargo test`, `cargo clippy -D warnings`, `zerotsoa validate --json`). |
+| `compat-bot.yml` | Compatibility Detector Bot | `pull_request` to `dev` (`configs/**`, `registry/packages.json`) | Runs `zerotsoa registry compat-bot --markdown` across Arch, Fedora, Ubuntu, Debian, NixOS, and Void and upserts a sticky PR comment + Job Summary. |
+| `pr-ownership-check.yml` | PR Ownership Check | `pull_request` to `dev` (`configs/**`) | Verifies whether the PR author owns `source.repo` (matching `issue-to-pr` ownership parity for `zerotsoa publish` PRs). |
+| `main-gate.yml` | Main Branch Gate | `pull_request` to `main` | Enforces that PRs into `main` originate strictly from `nyharena25/0xTsoa:dev`. |
+| `issue-to-pr.yml` | Convert Issue Form to Pull Request | `issues` (`opened`, `edited`) with label `new-config` | Parses `new-config.yml` submissions, computes SHA-256, validates, and opens a PR targeting `dev`. |
+| `claim-to-pr.yml` | Author Claim Verification | `issues` (`opened`, `edited`) with claim label | Processes author ownership claim issues via `scripts/claim-entry.ts`. |
+| `entry-change.yml` | Entry Edit / Removal | `issues` (`opened`, `edited`) with change label | Processes verified author edit/removal requests via `scripts/entry-change.ts`. |
+| `sync-upstream.yml` | Sync Upstream Repositories | `schedule` (`23 2 * * *` UTC), `workflow_dispatch` | Updates pinned commit SHAs, version tags, and forge star counts. |
+| `attest-installers.yml` | Attest Installers & Manifest | `push` to `main` / `workflow_dispatch` | Generates GitHub Build Provenance Attestations for static installers and `/api/v1/manifest.sha256`. |
+| `cli-release.yml` | Release `zerotsoa` CLI (Static musl) | `push` tags `cli-v*`, `workflow_dispatch` | Compiles static `x86_64-unknown-linux-musl` & `aarch64-unknown-linux-musl` tarballs, generates `SHA256SUMS`, attests provenance, and creates the GitHub Release. |
+| `deploy.yml` | Deploy Static Site | `push` to `main`, `schedule` (`17 3 * * *` UTC), `workflow_dispatch` | Ensures vote issues exist, builds static site + API v1 + Pagefind, and deploys. |
+| `check-live.yml` | Check Live Site | Post-deploy / `workflow_dispatch` | Verifies canonical URLs, sitemaps, and redirects on `https://0xtsoa.dev`. |
+| `release.yml` | Production Fast-Forward Release | `workflow_dispatch` / release flow | Promotes verified `main` releases cleanly to `production`. |
 
 > [!NOTE]
-> All five workflows rely exclusively on the automatic `secrets.GITHUB_TOKEN` provided by GitHub Actions. No external third-party secrets are required.
+> Workflows rely exclusively on the automatic `secrets.GITHUB_TOKEN` provided by GitHub Actions — no external third-party secrets are required.
 
 ---
 

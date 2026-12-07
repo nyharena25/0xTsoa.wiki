@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -35,9 +35,9 @@ The workflows and scripts in `0xTsoa` rely on specific GitHub labels. Never rena
    - Common causes are a branch name in `Git Ref` (`main`), a screenshot URL on an unallowed host, or a slug shorter than 3 characters.
    - Reply on the issue asking the author to edit their issue body. Because `issue-to-pr.yml` triggers on `issues: [opened, edited]`, editing the issue automatically re-runs the bot and opens or updates the pull request.
 
-### Case B: Direct Pull Request
-1. Verify that `.github/workflows/validate.yml` and `.github/workflows/ingest.yml` pass on the PR.
-2. Run remote network verification locally against the PR branch before merging (see Section 3).
+### Case B: Direct Pull Request or `zerotsoa publish` PR
+1. Verify that `.github/workflows/validate.yml` (both `validate` and `validate-cli`), `.github/workflows/pr-ownership-check.yml`, and `.github/workflows/compat-bot.yml` pass on the PR targeting `dev`.
+2. Review the sticky **Compatibility Bot** matrix comment posted on the PR to confirm declared `distros` match detected package availability.
 
 ## 3. Maintainer Review and Security Checklist
 
@@ -60,25 +60,19 @@ Before merging any pull request that adds or modifies `configs/<author>/<slug>.j
    - Confirm `license` matches the SPDX license declared in `source.repo`.
    - Confirm `author.github` and the parent folder name match the owner of `source.repo`.
 
-## 4. Merging and Post-Merge Lifecycle
+## 4. Merging, Branch Promotion, and CLI Releases
 
-1. **Squash and Merge**: Use Conventional Commit format:
-   `feat(config): add <author>/<slug>`
-2. **Close Linked Issue**: If the PR came from `config/issue-<number>`, close issue `#<number>` once the PR is merged.
-3. **Automatic Post-Merge Actions**:
-   - Pushing to `main` triggers `.github/workflows/deploy.yml` (and Vercel's automatic Git deployment).
-   - `deploy.yml` runs `npm run vote-issues` (`scripts/ensure-vote-issues.ts`), which creates the `[0xTsoa] <author>/<slug>` issue labeled `vote`.
-   - `deploy.yml` then runs `npm run build` (`fetch-votes.ts` -> `astro build` -> `pagefind --site dist`) and deploys to GitHub Pages.
-4. **Featuring Setups (`featured.json`)**:
-   - `featured.json` holds `{ "pinned": [...] }` (up to 5 config IDs).
-   - Note that `scripts/fetch-votes.ts` and `scripts/ingest-configs.ts` overwrite `featured.json` with the top 5 voted configurations whenever any configuration has `votes > 0`.
+1. **Squash and Merge into `dev`**: All feature, doc, and config PRs merge into `dev` first (`feat(config): add <author>/<slug>`).
+2. **Promote `dev` → `main` → `production`**: Open a release PR from `dev` into `main` (enforced by `.github/workflows/main-gate.yml`), then fast-forward `production` from `main` so `https://0xtsoa.dev` updates cleanly.
+3. **Cut a Static `zerotsoa` CLI Release**: Tag `main` with `cli-v<semver>` (e.g., `git tag cli-v0.1.0 && git push origin cli-v0.1.0`) to trigger `.github/workflows/cli-release.yml`, which builds static musl binaries for `x86_64` and `aarch64`, computes `SHA256SUMS`, attests provenance, and publishes the GitHub Release consumed by `https://0xtsoa.dev/install.sh`.
+4. **Close Linked Issue**: If the PR came from `config/issue-<number>`, close issue `#<number>` once merged.
 
 ## 5. Schema Changes and Releases
 
 If you modify `src/lib/schema.ts`:
-1. Run `npm run schema` (`scripts/generate-schema.ts`) to update `schema/config.schema.json`.
-2. Run `npm run check` and `npm run validate` (`tests/schema.test.ts` asserts that `schema/config.schema.json` is in sync with `src/lib/schema.ts`).
-3. Commit both `src/lib/schema.ts` and `schema/config.schema.json` in the same pull request.
+1. Run `npm run schema` (or `zerotsoa registry schema`) to update `schema/config.schema.json`, and update `cli/crates/zerotsoa-core/src/schema.rs` + shared fixtures in `tests/fixtures/` to maintain Rust/TS parity.
+2. Run `npm run check`, `npm run validate`, `zerotsoa registry schema --check`, and `cargo test --manifest-path cli/Cargo.toml`.
+3. Commit all schema and parity updates in the same pull request targeting `dev`.
 
 ## 6. Moderation Guidelines
 

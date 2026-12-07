@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -116,6 +116,26 @@ A configuration can also list up to 6 pre-packaged archives in `install.packages
 
 When present, these appear as direct download badges under **Alternative Packages** in the installation section.
 
+## 5. Installing via the Pure-Rust `zerotsoa` CLI (Option C)
+
+Every configuration detail page also includes an **Option C: `zerotsoa` CLI** card alongside manual steps and the attested `install.sh` download:
+
+- **Tier 1 Declarative `deploy` (Schema v1.1)**: Downloads the pinned commit tarball, verifies archive paths (blocking zip-slip and symlink escapes), expands file/directory mappings inside a `$HOME` path jail, saves BLAKE3-verified snapshots, and deploys atomically in **copy mode** (default) or **symlink mode** (`--link`).
+- **Tier 2/3 Classified `install.steps`**: Translates packages through `registry/packages.json` for your host package manager (`pacman`, `paru`/`yay`, `apt-get`, `dnf`, `zypper`, `xbps-install`, `apk`), snapshots modified home targets into a WAL transaction log, executes steps safely (or isolates file changes via `--sandbox-preview`), and records the install in `lock.toml`.
+- **Instant Undo & State Tracking**: Inspect drift with `zerotsoa installed` / `zerotsoa status` / `zerotsoa diff`, remove one setup with `zerotsoa remove <id>`, uninstall interactively or wipe all managed setups with `zerotsoa uninstall [--all]`, or restore backups with `zerotsoa rollback`.
+
+```bash
+# Install zerotsoa once (verifies SHA256SUMS, installs to ~/.local/bin)
+curl -fsSL https://0xtsoa.dev/install.sh | sh
+
+# Preview, install directly, or roll back
+zerotsoa add alexays/waybar --dry-run
+zerotsoa add alexays/waybar -y
+zerotsoa rollback
+```
+
+See [ZeroTsoa CLI and TUI](ZeroTsoa-CLI-and-TUI) for the full command reference and offline capabilities.
+
 ---
 
-**Previous**: [Getting Started](Getting-Started) | **Next**: [Submitting a Configuration](Submitting-a-Configuration)
+**Previous**: [Getting Started](Getting-Started) | **Next**: [ZeroTsoa CLI and TUI](ZeroTsoa-CLI-and-TUI)

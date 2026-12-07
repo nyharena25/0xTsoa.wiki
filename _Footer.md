@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="160" />
   </a>
 </div>
@@ -8,7 +8,7 @@
 
 Quick links to official 0xTsoa resources, community channels, and licenses.
 
-**Live Platform**: [0xtsoa.vercel.app](https://0xtsoa.vercel.app) · **Catalogue**: [0xtsoa.vercel.app/catalogue](https://0xtsoa.vercel.app/catalogue/) · **GitHub Repository**: [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) · **GitHub Discussions**: [Discussions](https://github.com/nyharena25/0xTsoa/discussions) · **Code License**: [MIT](https://github.com/nyharena25/0xTsoa/blob/main/LICENSE) · **Registry Data License**: [CC BY 4.0](https://github.com/nyharena25/0xTsoa/blob/main/configs/LICENSE)
+**Live Platform**: [0xtsoa.dev](https://0xtsoa.dev) · **Catalogue**: [0xtsoa.dev/catalogue](https://0xtsoa.dev/catalogue/) · **GitHub Repository**: [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) · **GitHub Discussions**: [Discussions](https://github.com/nyharena25/0xTsoa/discussions) · **Code License**: [MIT](https://github.com/nyharena25/0xTsoa/blob/main/LICENSE) · **Registry Data License**: [CC BY 4.0](https://github.com/nyharena25/0xTsoa/blob/main/configs/LICENSE)
 
 ---
 

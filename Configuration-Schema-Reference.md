@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -174,6 +174,32 @@ The authoritative schema is defined with **Zod 4** in [`src/lib/schema.ts`](http
 | `nixos` | NixOS | `alpine` | Alpine |
 | `debian` | Debian | `any` | Any distro |
 | `ubuntu` | Ubuntu | | |
+
+---
+
+## Schema v1.1 Additive Declarative Deployment (`deploy`)
+
+Schema v1.1 adds an optional top-level `deploy` object so the pure-Rust `zerotsoa` CLI can deploy dotfiles natively (**Tier 1**, zero shell execution) with atomic BLAKE3 backups and rollback:
+
+| Field | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `deploy.strategy` | `'copy' \| 'symlink'` | Optional (default `'copy'`) | Preferred deployment hint; `zerotsoa` uses copy mode by default unless `--link` is passed. |
+| `deploy.mappings` | `Array<{ from, to, executable? }>` | `1`–`64` mappings | Repo-relative `from` file/directory mapped to a `$HOME`-relative `to` target (`~/...`). Rejects `..`, shell metacharacters, and protected paths (`~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.kube`, `~/.pki`, `~/.password-store`, `~/.config/gh`, `~/.config/0xtsoa`, `~/.local/state/0xtsoa`). |
+| `deploy.packages` | `Record<string, string[]>` | Optional | Canonical package names grouped by `common` or distro key (`arch`, `fedora`, `ubuntu`, etc.), translated across distributions via `registry/packages.json`. |
+| `deploy.postReload` | `string[]` | Optional (`<= 5` commands) | Allowed session-reload commands (`hyprctl reload`, `swaymsg reload`, `i3-msg reload`, etc.). |
+
+```json
+"deploy": {
+  "strategy": "copy",
+  "mappings": [
+    { "from": "waybar", "to": "~/.config/waybar" }
+  ],
+  "packages": {
+    "common": ["waybar"]
+  },
+  "postReload": ["killall -SIGUSR2 waybar"]
+}
+```
 
 ---
 

@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -12,7 +12,9 @@ How to clone 0xTsoa, configure environment variables from `.env.example`, run `n
 
 ## 1. Prerequisites
 
-- **Node.js**: `>= 20` (specified in `package.json` `engines.node`; CI workflows use Node.js `20` and `22`).
+- **Node.js**: `>= 20` (specified in `package.json` `engines.node`; CI workflows use Node.js `22`).
+- **Rust (`cargo` / `rustc` / `clippy`)**: Required if developing or testing the `cli/` workspace (`zerotsoa`).
+- **ShellCheck** *(optional, run in CI)*: Validates `public/install.sh`, `src/lib/installer-runtime.sh`, and generated `install.sh` scripts.
 - **Git**: Required for cloning and for running `scripts/sync-upstream.ts` (`git ls-remote`).
 - **npm**: Standard Node package manager (lockfile: `package-lock.json`).
 
@@ -26,7 +28,7 @@ npm install
 
 ## 3. Environment Variables (`.env.example`)
 
-0xTsoa runs out of the box without a `.env` file, defaulting to `https://0xtsoa.vercel.app` and `BASE_PATH=""` in local development (`site.config.ts`). If you want to customize repository targets or provide a GitHub token to avoid the 60 requests/hour anonymous API rate limit, copy `.env.example` to `.env`:
+0xTsoa runs out of the box without a `.env` file, defaulting to `https://0xtsoa.dev` and `BASE_PATH=""` in local development (`site.config.ts`). If you want to customize repository targets or provide a GitHub token to avoid the 60 requests/hour anonymous API rate limit, copy `.env.example` to `.env`:
 
 ```bash
 cp .env.example .env
@@ -38,7 +40,7 @@ cp .env.example .env
 | :--- | :--- | :--- | :--- |
 | `REPO_OWNER` | `nyharena25` | `ghOwnerPart \|\| 'nyharena25'` | GitHub repository owner used for API queries and links. |
 | `REPO_NAME` | `0xtsoa` | `ghRepoPart \|\| '0xTsoa'` | GitHub repository name. |
-| `SITE_URL` | `https://nyharena.github.io` | `'https://0xtsoa.vercel.app'` (or `https://<owner>.github.io` in GitHub Actions) | Public site origin used for canonical URLs, OpenGraph tags, and `sitemap-index.xml`. |
+| `SITE_URL` | `https://nyharena.github.io` | `'https://0xtsoa.dev'` (or `https://<owner>.github.io` in GitHub Actions) | Public site origin used for canonical URLs, OpenGraph tags, and `sitemap-index.xml`. |
 | `BASE_PATH` | `/0xtsoa` | `''` locally and on Vercel/Netlify/Cloudflare; `/${REPO_NAME}` in GitHub Actions | Base path prefix applied by `withBase()`. Leave unset or `""` when running `npm run dev` at `http://localhost:4321/`. |
 | `GITHUB_TOKEN` | `# GITHUB_TOKEN=ghp_...` | `undefined` | Optional GitHub Personal Access Token. Increases GitHub API rate limits from 60 to 5,000 req/hr and is required to run `npm run vote-issues` or fetch `showcase-submission` reactions in `npm run votes`. |
 
@@ -60,7 +62,27 @@ cp .env.example .env
 | `npm run ingest` | `tsx scripts/ingest-configs.ts` | Pre-renders READMEs and discovers root screenshots into `src/generated/unified-showcase.json`. |
 | `npm run issue-to-config` | `tsx scripts/issue-to-config.ts` | CLI converter: `npm run issue-to-config -- <issue-body.md> <github-author>`. |
 
-## 5. Running the Test Suite (`tests/`)
+## 5. Building and Testing the Rust CLI (`cli/`)
+
+```bash
+# Run all Rust unit & TS/Rust parity fixture tests (23 tests)
+cargo test --manifest-path cli/Cargo.toml
+
+# Run Clippy with strict warnings-as-errors (same check as validate-cli in CI)
+cargo clippy --manifest-path cli/Cargo.toml --all-targets -- -D warnings
+
+# Build the local zerotsoa binary (./cli/target/debug/zerotsoa)
+cargo build --manifest-path cli/Cargo.toml
+
+# Test locally against your built dist/ registry
+npm run build
+./cli/target/debug/zerotsoa --registry "file://$PWD/dist"
+./cli/target/debug/zerotsoa --registry "file://$PWD/dist" search
+./cli/target/debug/zerotsoa validate --json
+./cli/target/debug/zerotsoa registry compat-bot --markdown --only configs/yalter/niri-desktop.json
+```
+
+## 6. Running the Web Test Suite (`tests/`)
 
 The repository uses **Vitest 5** (`vitest run`). The test suite in `tests/` covers every core module and script:
 

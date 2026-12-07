@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -71,23 +71,34 @@ The Vercel deployment configuration applies these response headers across all ro
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains`
 
-## 7. What Is and Is Not Checked Automatically
+## 7. ZeroTsoa CLI & Supply-Chain Security Controls (`cli/`)
+
+The pure-Rust `zerotsoa` client enforces defense-in-depth protections locally and in CI:
+
+- **Zero C / OpenSSL Surface**: Uses `ureq` + `rustls` and pure-Rust `flate2`/`tar` so static musl releases (`x86_64`, `aarch64`) have no dynamic C library attack surface.
+- **Canonical `$HOME` Path Jail (`resolve_safe_home_target`)**: Resolves ancestor directories via `fs::canonicalize`, blocks symlink escapes outside `$HOME`, rejects `..` traversal, and refuses to write to protected paths (`~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.kube`, `~/.pki`, `~/.password-store`, `~/.config/gh`, `~/.config/0xtsoa`, `~/.local/state/0xtsoa`).
+- **Archive Extraction Guards (`archive.rs`)**: Enforces strict zip-slip and symlink-target containment when extracting pinned commit tarballs.
+- **BLAKE3 CAS Backups & WAL Recovery**: Every overwritten file is hashed with BLAKE3, stored and verified before mutation, and logged to an atomic write-ahead transaction log (`zerotsoa rollback` / `zerotsoa rollback --recover`).
+- **Credential & Root Hygiene**: Refuses to run installs as root (`EUID=0`) and stores GitHub OAuth credentials with `0600` file permissions.
+- **Manifest & Binary Attestation**: Static API v1 ships `/api/v1/manifest.sha256` covering every config and index file; `public/install.sh` refuses to install `zerotsoa` unless the archive matches `SHA256SUMS`; and `.github/workflows/attest-installers.yml` & `.github/workflows/cli-release.yml` publish GitHub Build Provenance Attestations.
+
+## 8. What Is and Is Not Checked Automatically
 
 | Checked Automatically | Not Checked Automatically (Requires User / Maintainer Review) |
 | :--- | :--- |
-| JSON schema types, string lengths, and regex patterns (`npm run validate`) | Semantic behavior of shell commands inside `install.steps[].commands` |
-| Folder name matching `author.github` and valid slug format | Contents of remote repositories cloned via `git clone` during `install.steps` |
-| `source.ref` and `install.script.url` pinned to a SHA or tag (not a branch) | Whether an upstream Git tag is force-moved by the repository owner after merge |
-| Screenshot hostnames restricted to `ALLOWED_IMAGE_HOSTS` | Visual content of external screenshots unless `--network` and human review are run |
-| `install.script` SHA-256 hash and 1 MiB size limit (when `--network` is passed) | Note: `.github/workflows/validate.yml` runs `npm run validate` (offline mode) by default |
+| JSON schema types, string lengths, and regex patterns (`npm run validate` & `zerotsoa validate`) | Semantic behavior of arbitrary upstream scripts inside `install.steps[].commands` |
+| Install-step lint rules & shared TS/Rust parity fixtures (`tests/fixtures/*.json`) | Contents of remote repositories cloned during Tier 2/3 `install.steps` |
+| Folder name matching `author.github`, valid slug format, and PR repository ownership (`pr-ownership-check.yml`) | Whether an upstream Git tag is force-moved by the repository owner after merge |
+| Multi-distro OS & package compatibility audit (`compat-bot.yml` across 6 distros) | Visual inspection of external screenshots |
+| `source.ref`, `install.script.url`, and `install.script` SHA-256 (verified via `--scripts` / `--network` in `validate.yml` on PRs) | Runtime behavior of third-party upstream binaries |
 
-## 8. How to Report a Security Vulnerability
+## 9. How to Report a Security Vulnerability
 
-If you discover a security vulnerability in the 0xTsoa platform, workflows, or a malicious configuration in `configs/`:
+If you discover a security vulnerability in the 0xTsoa platform, `zerotsoa` CLI, workflows, or a malicious configuration in `configs/`:
 
 1. **Do not open a public GitHub issue** if the vulnerability could be exploited before a fix is deployed.
-2. Contact the maintainers privately via [GitHub Security Advisories](https://github.com/nyharena25/0xTsoa/security/advisories/new) or `TODO(maintainer): insert security contact email`.
-3. Include the affected file path (`configs/<author>/<slug>.json` or script path), reproduction details, and impact assessment.
+2. Report privately via [GitHub Security Advisories](https://github.com/nyharena25/0xTsoa/security/advisories/new).
+3. Include the affected file path (`configs/<author>/<slug>.json`, `cli/`, or script path), reproduction steps, and impact assessment.
 
 ---
 

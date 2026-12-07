@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -75,6 +75,25 @@ Solutions for common validation errors, screenshot issues, script checksum misma
 ### Local Links Include `/0xtsoa/` Prefix Unexpectedly
 - **Cause**: You copied `.env.example` to `.env` with `BASE_PATH=/0xtsoa` still set.
 - **Fix**: Comment out or set `BASE_PATH=` (empty) in your local `.env` file when running `npm run dev` at `http://localhost:4321/`.
+
+---
+
+## 4. `zerotsoa` CLI & TUI Issues
+
+### Warning: `Offline / remote registry unreachable` Banner
+- **Cause**: Your machine is offline, or the target `--registry` URL could not be reached.
+- **How `zerotsoa` Handles It**: Discovery commands (`ui`, `search`, `filter`, `compat`) fall back automatically to `~/.cache/0xtsoa/api-v1-index.json`, `./dist/api/v1/index.json`, or `./configs/*/*.json`. Local state commands (`installed`, `status`, `diff`, `rollback`, `uninstall`, `validate`) always work offline.
+
+### Error: `zerotsoa: command not found` After Running `install.sh`
+- **Cause**: `~/.local/bin` is not yet on your shell's `$PATH`.
+- **Fix**: Add `export PATH="$HOME/.local/bin:$PATH"` to your `~/.bashrc` or `~/.zshrc` and reload your shell.
+
+### Recovering an Interrupted Deployment Transaction
+- **Cause**: A power loss or `SIGKILL` interrupted a deployment mid-write.
+- **Fix**: Run `zerotsoa rollback --recover` to inspect incomplete write-ahead transaction logs (WAL) and restore every affected file from its BLAKE3 backup snapshot.
+
+### Skipping the Launch Animation in Scripts or Minimal Terminals
+- **Fix**: Pass `--no-anim` (or export `ZEROTSOA_NO_ANIM=1`). Output flags `--json` and `-q`/`--quiet` also suppress the animation automatically.
 
 ---
 

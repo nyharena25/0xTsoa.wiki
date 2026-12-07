@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -18,6 +18,25 @@ Make sure your project meets these four requirements enforced by `src/lib/schema
 2. **Pinned Git Reference**: Either a full 40-character commit SHA (get it with `git rev-parse HEAD`) or a version tag (`v1.0.0`, `release-1`). Branch names like `main` or `master` are rejected.
 3. **Allowed Screenshot Host**: At least 1 screenshot (up to 8) hosted on `raw.githubusercontent.com`, `user-images.githubusercontent.com`, `private-user-images.githubusercontent.com`, `github.com`, `i.imgur.com`, `i.redd.it`, `codeberg.org`, or `gitlab.com`.
 4. **Reproducible Install Commands**: At least one command for the `deps` step (`Install: Dependencies`).
+
+---
+
+## Method 0: Instant CLI Publishing (`zerotsoa publish`)
+
+If you already maintain a dotfiles Git repository locally, you can auto-discover, validate, and open a pull request directly against `dev` without writing JSON by hand:
+
+```bash
+# 1. Authenticate with GitHub once (OAuth Device Flow, stored with 0600 permissions)
+zerotsoa login
+
+# 2. Preview and validate your auto-discovered Schema v1.1 manifest locally
+zerotsoa publish --dry-run
+
+# 3. Open a pull request against nyharena25/0xTsoa:dev (save .0xtsoa.json for repeatable --bump updates)
+zerotsoa publish --save-manifest
+```
+
+When your PR opens against `dev`, both `.github/workflows/pr-ownership-check.yml` (verifying repository ownership) and `.github/workflows/compat-bot.yml` (posting a 6-distro compatibility matrix) run automatically.
 
 ---
 
@@ -76,14 +95,16 @@ If you prefer working with Git directly or want to submit a third-party open-sou
    Create `configs/<author.github>/<slug>.json` (where `<author.github>` is the upstream author's exact GitHub username). You can copy `schema/example.config.json` as a starting template.
 3. **Validate Locally**:
    ```bash
-   # Fast offline schema and path validation
+   # Fast offline schema and path validation (TypeScript or Rust CLI — identical parity)
    npm run validate
+   zerotsoa validate --json
 
    # Full remote verification (checks screenshot URLs, README URL, and script SHA-256)
    npx tsx scripts/validate-configs.ts --network
+   zerotsoa validate --scripts --network --only configs/<author>/<slug>.json
    ```
 4. **Open a Pull Request**:
-   Commit your file (`feat(config): add <author>/<slug>`) and open a pull request against `main`, completing the checklist in `.github/PULL_REQUEST_TEMPLATE.md`.
+   Commit your file (`feat(config): add <author>/<slug>`) and open a pull request against **`dev`** (never `main` directly — `.github/workflows/main-gate.yml` enforces the `dev` → `main` → `production` release pipeline), completing the checklist in `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ---
 

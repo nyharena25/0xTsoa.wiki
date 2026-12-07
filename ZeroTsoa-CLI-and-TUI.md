@@ -1,6 +1,6 @@
 # ZeroTsoa CLI & Guided TUI (`zerotsoa`)
 
-Complete guide to everything built for the **`zerotsoa`** Rust CLI, Guided Terminal Interface (TUI), Compatibility Detector Bot, Static Registry API v1, and every command available in `zerotsoa`.
+Complete guide to everything built for the **`zerotsoa`** Rust CLI, Guided Terminal Interface (TUI), Compatibility Detector Bot, Static Registry API v1, and every command available in `zerotsoa`. Also available as a concise web guide at [`https://0xtsoa.dev/docs/zerotsoa-cli/`](https://0xtsoa.dev/docs/zerotsoa-cli/).
 
 ---
 

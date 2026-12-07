@@ -1,27 +1,27 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
 
 # 0xTsoa Documentation Wiki
 
-Official documentation for the 0xTsoa open-source, zero-database Linux desktop configuration registry (`https://0xtsoa.vercel.app`).
+Official documentation for the 0xTsoa open-source, zero-database Linux desktop configuration registry (`https://0xtsoa.dev`).
 
 ---
 
 ## Overview
 
-**0xTsoa** (also called **ZeroTsoa**, tagline: *"LINUX DESKTOP ARCHITECTURE MADE SIMPLE."*) is a community-curated, zero-database registry for reproducible Linux desktop environments, dotfiles, and window manager setups across Wayland and X11. Every entry in the catalogue is stored as a validated JSON file in `configs/<author>/<slug>.json` inside the [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) repository and compiled at build time into a static Astro site with Pagefind offline search.
+**0xTsoa** (also called **ZeroTsoa**, tagline: *"LINUX DESKTOP ARCHITECTURE MADE SIMPLE."*) is an open-source, zero-database Linux desktop configuration registry and pure-Rust configuration manager (`zerotsoa`) for Wayland and X11 (`https://0xtsoa.dev`). Every entry in the catalogue is stored as a validated JSON file in `configs/<author>/<slug>.json` inside [nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa) and compiled at build time into a static Astro site with Pagefind search, curated `/docs/` guides, and Static Registry API v1 (`/api/v1/index.json`, `/api/v1/packages.json`, `/api/v1/manifest.sha256`).
 
- Currently, the registry indexes **173 configurations** spanning **17 desktop categories**, **21 window manager and desktop environment options**, **14 aesthetic styles**, and **13 Linux distributions**.
+Currently, the registry indexes **173 configurations** spanning **17 desktop categories**, **21 window manager and desktop environment options**, **14 aesthetic styles**, and **13 Linux distributions**, all discoverable and installable safely via the web catalogue or the [`zerotsoa` CLI & Guided TUI](ZeroTsoa-CLI-and-TUI).
 
 ## Who This Wiki Is For
 
-- **Linux Desktop Users**: Browse, search, filter, verify, and install complete dotfile setups or modular desktop components (bars, launchers, themes, lock screens, extensions).
-- **Config Authors and Ricers**: Submit your dotfiles, themes, or utilities via our no-code GitHub Issue Form (`new-config.yml`), Showcase Form (`submit-showcase.yml`), or a direct pull request.
-- **Developers and Contributors**: Run the Astro 7 + Tailwind CSS v4 + Pagefind stack locally, understand the Zod schema and GitHub Actions automation, and contribute improvements.
-- **Maintainers and Moderators**: Triage submissions, run network and SHA-256 checks, manage vote issues, and moderate community spaces.
+- **Linux Desktop Users**: Browse, search, verify OS compatibility, and safely install or roll back dotfiles and desktop components from the web catalogue or directly in your terminal with `zerotsoa`.
+- **Config Authors and Ricers**: Publish your dotfiles, themes, or utilities via `zerotsoa publish`, our no-code GitHub Issue Form (`new-config.yml`), or a direct pull request targeting `dev`.
+- **Developers and Contributors**: Work across the Astro + Tailwind CSS v4 + Pagefind frontend and the pure-Rust `cli/` Cargo workspace (`zerotsoa-core` & `zerotsoa-cli`).
+- **Maintainers and Moderators**: Review pull requests with automated Compatibility Bot and ownership checks, run CI-parity validation, manage `dev` → `main` → `production` promotions, and ship static musl CLI releases.
 
 ## Complete Wiki Page Map
 

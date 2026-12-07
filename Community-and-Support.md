@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0xtsoa.vercel.app">
+  <a href="https://0xtsoa.dev">
     <img src="https://raw.githubusercontent.com/nyharena25/0xTsoa/main/.github/assets/logo.png" alt="0xTsoa Linux Registry Logo" width="480" />
   </a>
 </div>
@@ -12,7 +12,7 @@ Where to connect with the 0xTsoa community, ask questions, share rices, and read
 
 ## 1. Official Community Channels
 
-- **Live Registry**: [https://0xtsoa.vercel.app](https://0xtsoa.vercel.app)
+- **Live Registry**: [https://0xtsoa.dev](https://0xtsoa.dev)
 - **GitHub Repository**: [https://github.com/nyharena25/0xTsoa](https://github.com/nyharena25/0xTsoa)
 - **GitHub Discussions**: [https://github.com/nyharena25/0xTsoa/discussions](https://github.com/nyharena25/0xTsoa/discussions)
 - **Submit a Project**: [New Project Form (`new-config.yml`)](https://github.com/nyharena25/0xTsoa/issues/new?template=new-config.yml)
