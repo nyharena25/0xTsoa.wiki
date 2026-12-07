@@ -51,7 +51,13 @@ The **ZeroTsoa CLI upgrade** turns 0xTsoa from a static web directory into a com
 
 ## Quick Start & Instant Install
 
-### Build Locally from Source
+### Install via One-Line Bootstrapper (Recommended)
+
+```bash
+curl -fsSL https://0xtsoa.dev/install.sh | sh
+```
+
+Or build locally from source:
 
 ```bash
 cargo build --manifest-path cli/Cargo.toml
@@ -180,9 +186,16 @@ Available before or after any subcommand:
 | `zerotsoa validate` | `--scripts`, `--network`, `--only <files...>` | Validate `configs/*/*.json` locally with full CI schema and install-lint parity |
 | `zerotsoa registry validate` | `--scripts`, `--network`, `--only <files...>` | Maintainer namespace alias for `zerotsoa validate` |
 | `zerotsoa registry compat-bot` | `--markdown`, `--json`, `--only <files...>` | Multi-distro compatibility audit bot across Arch, Fedora, Ubuntu, Debian, NixOS, and Void (used by `.github/workflows/compat-bot.yml`) |
+| `zerotsoa registry schema` | `--check` | Generate or verify `schema/config.schema.json` against `src/lib/schema.ts` |
+| `zerotsoa registry issue-to-config` | `<body_file> <author> [issue_num]` | Convert a new-config GitHub issue into validated JSON |
+| `zerotsoa registry claim-entry` | `<body_file> <opener> <issue_num>` | Apply author verification from a claim issue |
+| `zerotsoa registry entry-change` | `<body_file> <opener>` | Verify ownership on an entry edit/removal issue |
+| `zerotsoa registry sync-upstream` | `-n`/`--dry-run`, `--only <ids...>` | Sync `source.ref`, version tags, and repo stats |
+| `zerotsoa registry votes` / `vote-issues` | `-n`/`--dry-run` | Fetch vote counts or ensure vote issues exist for every config |
+| `zerotsoa registry check-live` | — | Check canonicals, sitemaps, and redirects on the live site |
+| `zerotsoa registry indexnow` | `--changed-since <sha>`, `-n`/`--dry-run` | Submit changed or all sitemap URLs to IndexNow |
+| `zerotsoa registry outreach` | `--github`, `--sent <file>`, `--batch-size <n>` | Generate maintainer outreach messages and CSV |
 | `zerotsoa completions <shell>` | `bash`, `zsh`, `fish`, `elvish` | Generate shell completion scripts |
-
-> **Note:** Additional `zerotsoa registry` maintainer subcommands (`schema`, `issue-to-config`, `claim-entry`, `entry-change`, `sync-upstream`, `votes`, `vote-issues`, `check-live`, `indexnow`, `outreach`) are registered on the CLI surface for upcoming TypeScript-to-Rust script migration.
 
 ---
 
@@ -196,6 +209,7 @@ Applies to both `zerotsoa` (Guided TUI) and `zerotsoa search` (Compact Inline Se
 | `Ctrl+U` | Clear the search box immediately |
 | `Up` / `Down` / Mouse Scroll | Move the orange `[*]` highlight cursor |
 | `Enter` / Left-click row | Open setup details (description, GitHub link, OS compatibility, Install & Quit buttons) |
+| `o` (on Detail view) | Open the setup's GitHub repository URL in your default browser (`xdg-open`) |
 | `Tab` / `F2` / Click Filter | Toggle between **compatible OS** setups and **all OS** setups |
 | `F3` / Click Type | Cycle desktop part / category (`all`, `dotfiles`, `wm`, `bar`, `launcher`, `colorscheme`, …) |
 | `F4` / Click Sort | Cycle sort order (`votes`, `stars`, `updated`) |
